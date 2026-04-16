@@ -43,6 +43,12 @@ provider "azurerm" {
 }
 ```
 
+- `required_version` — pins a minimum Terraform CLI version so everyone on the team runs the same thing
+- `source = "hashicorp/azurerm"` — the official Azure provider maintained by HashiCorp, this is what translates your HCL into Azure API calls
+- `version = "~> 4.0"` — allows `4.x` updates but not `5.0`, protects against breaking changes
+- `features {}` — required by the AzureRM provider even if empty, controls opt-in provider behaviors
+- `subscription_id` — explicitly sets which Azure subscription to deploy into, avoids relying on whatever `az account` happens to be set to
+
 ### backend.tf
 
 State is stored locally for this demo. In production you'd use a remote backend (e.g. Azure Storage Account) so the team shares one state file.
